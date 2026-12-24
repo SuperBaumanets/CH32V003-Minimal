@@ -36,16 +36,18 @@ stty -F /dev/ttyUSB0 115200 cs8 -cstopb -parenb -echo
 ```
 stty -F /dev/ttyUSB0 -a
 ```
-3. Открыть последовательный порт:
+3. Открыть последовательный порт в первом терменале:
 ```bash
 sudo cat /dev/ttyUSB0
 ```
-В последовательном порту будет выводиться надпись `Hello word`
+4. Производить запись в последовательный порт во втором терменале:
+```bash
+echo "Hello Word" | sudo tee /dev/ttyUSB0
+```
+В первом терменале будет выводиться символ `h`
 ```
 [slava@slava uartdemo]$ sudo cat /dev/ttyUSB0 
-Hello word
-Hello word
-Hello word
+Hello Word
 ```
 
 ## Основные команды Makefile
@@ -61,6 +63,7 @@ Hello word
 Для воспроизведения работы передачи по UART потребуется преобразователь интерфейсов USB-UART. В примере использовался CH340 / USB Type-A. Схема подключения должна быть следующая:
 
 Пин PD5 (Tx) --- Пин RXD CH340 --- USB  
+Пин PD6 (Rx) --- Пин TXD CH340 --- USB    
 Пин G        --- Пин GND CH340 --- USB  
 
-![Схема](../../misc/img/2.1.uart_tx/2.1.uart_tx_scheme.jpg)
+![Схема](../../misc/img/2.2-3.uart_echo/2.2-3.uart_tx_rx_scheme.jpg)
