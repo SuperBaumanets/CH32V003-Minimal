@@ -45,13 +45,14 @@ ARCH = -march=rv32emc
 ABI = -mabi=ilp32e
 
 # C includes
-C_INCLUDES =  \
--Iinc
+C_INCLUDES = \
+-I../peripheral/inc \
+-I../common/inc
 
 # compile gcc flags
-CFLAGS = $(ARCH) $(ABI) -nostdlib -g
+CFLAGS = $(ARCH) $(ABI) -nostdlib -g 
 
-CFLAGS += $(C_INCLUDES) -Os -Wall -Wextra
+CFLAGS += $(C_INCLUDES) -O0 -Wall -Wextra
 
 
 #######################################
