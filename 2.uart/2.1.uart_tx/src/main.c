@@ -74,6 +74,7 @@
 
 #define USART_STAT                  (*(volatile unsigned int*)(USART_BASE + 0x00)) // USART status register                
 #define USART_STAT_TC               (0b1 << 6)      // Send completion flag
+#define USART_STAT_TXE              (0b1 << 7)      // Send data register empty flag
 
 #define USART_DATA                  (*(volatile unsigned int*)(USART_BASE + 0x04)) // USART data register
 
@@ -161,22 +162,8 @@ int main(void) {
 
     while(1){
 
-         // Port Output Register
-        GPIOD_OUTDR = GPIOD_OUTDR_PullUp_D0;
-
-        for(unsigned int i = 0; i < 500000; i++){
-            asm volatile("nop");
-        }
-
-        // Port Output Register
-        GPIOD_OUTDR = GPIOD_OUTDR_PullDown_D0;
-
-        for(unsigned int i = 0; i < 500000; i++){
-            asm volatile("nop");
-        }
-
         for(int i = 0; i < DATA_SIZE; i++){
-            while(!(USART_STAT & USART_STAT_TC));
+            while(!(USART_STAT & USART_STAT_TXE));
             USART_DATA = data[i];
         }
     }
